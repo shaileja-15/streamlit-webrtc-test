@@ -1,23 +1,16 @@
 import streamlit as st
 from streamlit_webrtc import webrtc_streamer, WebRtcMode
-import av
 
-st.set_page_config(page_title="Live Video & Audio Test", layout="centered")
+st.set_page_config(page_title="Live Video Test", layout="centered")
 
-st.title("🎥🎤 Streamlit Live Video + Audio Test")
+st.title("🎥 Live Camera Test")
 st.write("Allow camera & microphone when browser asks.")
 
-class VideoProcessor:
-    def recv(self, frame):
-        return frame
-
 webrtc_streamer(
-    key="live-test",
+    key="camera",
     mode=WebRtcMode.SENDRECV,
-    video_processor_factory=VideoProcessor,
     media_stream_constraints={
         "video": True,
         "audio": True
     },
-    async_processing=True,
 )
