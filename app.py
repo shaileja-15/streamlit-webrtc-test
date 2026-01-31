@@ -9,8 +9,7 @@ st.write("Allow camera & microphone when browser asks.")
 
 class VideoProcessor:
     def recv(self, frame):
-        img = frame.to_ndarray(format="bgr24")
-        return av.VideoFrame.from_ndarray(img, format="bgr24")
+        return frame
 
 webrtc_streamer(
     key="live-test",
